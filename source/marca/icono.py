@@ -1,4 +1,4 @@
-"""Ícono de Bogotown: la B del logo, más ancha para que se lea a 16 píxeles.
+"""Ícono de Medallo: la M del logo, más ancha para que se lea a 16 píxeles.
     python3 source/marca/icono.py          escribe favicon.svg, favicon.ico e icono.png en dist/ (necesita Pillow)
 """
 from pathlib import Path
@@ -6,10 +6,10 @@ from PIL import Image, ImageDraw
 import logo
 
 FONDO, TINTA = '#ffdb61', '#122120'
-W, H, CORTE = 52, 74, 18          # la letra, en un cuadro de 100
+W, H, CORTE = 70, 70, 10          # la letra, en un cuadro de 100
 logo.TALLO, logo.TRAVE = 16, 13.5
 X, Y = (100 - W) / 2, (100 - H) / 2
-TRAZOS = [[(x + X, y + Y) for x, y in t] for t in logo.letra('B', 0, W, lambda x: CORTE * (1 - x / W), lambda x: H)]
+TRAZOS = [[(x + X, y + Y) for x, y in t] for t in logo.letra('M', 0, W, lambda x: CORTE * (1 - x / W), lambda x: H)]
 
 
 def imagen(n, radio, s=16):

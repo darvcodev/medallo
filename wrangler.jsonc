@@ -1,10 +1,9 @@
 {
-  // Cada merge a main publica dist/ en https://bogo.town (Workers Builds).
-  // El servidor de salas del multijugador va aparte, en servidor/.
-  "name": "bogotown",
+  // Publica dist/. Al tener dominio, agregar: "routes": [{ "pattern": "DOMINIO", "custom_domain": true }]
+  // y cambiar "workers_dev" a false. El servidor de salas va aparte, en servidor/.
+  "name": "medallo",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  "routes": [{ "pattern": "bogo.town", "custom_domain": true }],
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false
 }

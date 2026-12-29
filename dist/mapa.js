@@ -276,7 +276,7 @@ const viaTraducida=(via,q)=>{const s=tr(via);return s!==via&&normalizar(s).inclu
 export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],enEncargo=()=>false){
  const modal=$('#barrio'),foto=$('#vistaMapa'),list=$('#paradas'),aqui=$('#aqui')
  const panel=$('#atlas'),luz=$('#luz'),cerrar=$('#cerrarMapa'),pie=$('#columna .pie')
- modal.setAttribute('aria-label',tr('Mapa de Bogotá'))
+ modal.setAttribute('aria-label',tr('Mapa de Medellín'))
  const tabs=crear('div',null,'escalas')
  const ciudad=crear('button',tr('Mapa')),detalle=crear('button',tr('Foto de Chicó'))
  tabs.setAttribute('role','group');tabs.setAttribute('aria-label',tr('Escala del mapa'))

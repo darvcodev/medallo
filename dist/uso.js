@@ -4,7 +4,9 @@
 // jugador también sale al azar, pero queda en su navegador (bogotown.jugador) para saber si vuelve. No dice quién es.
 // Si algo falla no se nota: sin avisos, sin esperas y sin errores.
 import {idioma} from './idioma.js'
-const DESTINO='https://datos.bogo.town/',TOPE=12,CADA=300000,TOPE_EVENTOS=60,TOPE_ERRORES=10
+// Medallo todavía no mide nada: con SITIO vacío no se envía ni un aviso. Al publicar, poner el dominio propio.
+const SITIO=''
+const DESTINO='https://datos.'+SITIO+'/',TOPE=12,CADA=300000,TOPE_EVENTOS=60,TOPE_ERRORES=10
 // El lugar conocido más cercano da nombre a la zona. Nunca salen coordenadas. servidor-datos/src/campos.js repite los nombres.
 export const ZONAS=[['Chicó',50,-100],['Parque de la 93',450,-185],['Zona T',430,1040],['Usaquén',1232,-2870],['Portal del Norte',-3296,-7903],['Guaymaral',-8898,-12469],
  ['Suba',-6331,-4726],['Colina Campestre',-4244,-5026],['Engativá',-10552,765],['Portal de la 80',-7513,-211],['El Dorado',-9852,2502],['Fontibón',-8778,4941],
@@ -15,7 +17,7 @@ export const ZONAS=[['Chicó',50,-100],['Parque de la 93',450,-185],['Zona T',43
 // Sólo en el sitio público: ni en local, ni en pruebas, ni con un navegador manejado por un programa, ni si pide no ser medido.
 const DESARROLLO=['prueba','pruebas','sliders','ligero','diagnostico','medir','rendimiento','vista','alcances','avioneta']
 export function permitido(lugar=globalThis.location,nav=globalThis.navigator){
- if(lugar?.hostname!=='bogo.town'||typeof nav?.sendBeacon!=='function'||nav.webdriver||nav.globalPrivacyControl)return false
+ if(!SITIO||lugar?.hostname!==SITIO||typeof nav?.sendBeacon!=='function'||nav.webdriver||nav.globalPrivacyControl)return false
  const q=new URLSearchParams(lugar.search)
  return !DESARROLLO.some(k=>q.has(k))&&!/headless|bot\b|crawl|spider|lighthouse/i.test(nav.userAgent)
 }

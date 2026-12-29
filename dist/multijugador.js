@@ -20,7 +20,9 @@ import {tr,sinIdioma} from './idioma.js'
 import {doble,glifo,segun} from './leyendas.js'
 
 const opciones=new URLSearchParams(location.search)
-const SERVIDOR='wss://salas.bogo.town'
+// Las salas son propias, nunca las de Bogotown: en local, `npx wrangler dev` en servidor/ (puerto 8787); publicado, salas.<dominio>.
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+const SERVIDOR=LOCAL?'ws://localhost:8787':'wss://salas.'+location.hostname.replace(/^www\./,'')
 function preferencia(clave){
  try{return localStorage.getItem('bogotown.'+clave)||''}catch{return ''}
 }

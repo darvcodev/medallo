@@ -1,9 +1,8 @@
 {
- "name": "bogotown",
+ "name": "medallo",
  "private": true,
  "license": "MIT",
- "description": "Bogotá in 3D, in your browser",
- "homepage": "https://bogo.town",
+ "description": "Medellín en 3D, en el navegador",
  "type": "module",
  "dependencies": {
   "three": "0.178.0"

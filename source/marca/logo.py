@@ -1,5 +1,5 @@
-"""Logo de Bogotown: letras altas y rectas, y cada una termina en un corte que sigue la línea de los
-cerros, con Monserrate a la izquierda y Guadalupe a la derecha. Letras propias, sin fuentes de terceros.
+"""Logo de Medallo, con el sistema de letras del logo de Bogotown: altas, rectas y cortadas por arriba. Aquí el corte
+dibuja el valle de Aburrá: ladera alta a los lados y el río en la mitad. Letras propias, sin fuentes de terceros.
     python3 source/marca/logo.py          escribe dist/logo.svg y dist/logo-alto.svg (dos pisos, para celular)
 """
 from math import cos, sin, pi
@@ -7,7 +7,7 @@ from pathlib import Path
 
 TALLO, TRAVE, AIRE = 40, 43, 13   # grueso vertical, grueso horizontal y espacio entre letras
 RE, RI = 11, 2                    # radio de las esquinas de afuera y de adentro
-ANCHOS = {'B': 112, 'O': 114, 'G': 114, 'T': 104, 'W': 172, 'N': 122}
+ANCHOS = {'M': 160, 'E': 98, 'D': 114, 'A': 122, 'L': 96, 'B': 112, 'O': 114, 'G': 114, 'T': 104, 'W': 172, 'N': 122}
 
 
 def arco(cx, cy, r, a, n=5):
@@ -31,6 +31,25 @@ def letra(c, x, w, techo, piso):
     hueco = caja(x + s, x + w - s, baja(techo, h), baja(piso, -h), (RI,) * 4)
     if c == 'O':
         return [caja(x, x + w, techo, piso, (RE,) * 4), hueco]
+    if c == 'D':
+        return [caja(x, x + w, techo, piso, (0, 26, 26, 0)), hueco]
+    if c == 'L':
+        t = baja(piso, -h)
+        return [[(x, techo(x)), (x + s, techo(x + s)), (x + s, t(x + s)), (x + w, t(x + w)), (x + w, piso(x + w)), (x, piso(x))]]
+    if c == 'E':
+        a, R, r = x + s, x + w, x + w - 10
+        t, b, m1, m2 = baja(techo, h), baja(piso, -h), medio(.5, -h * .42), medio(.5, h * .42)
+        return [[(x, techo(x)), (R, techo(R)), (R, t(R)), (a, t(a)), (a, m1(a)), (r, m1(r)), (r, m2(r)), (a, m2(a)), (a, b(a)), (R, b(R)), (R, piso(R)), (x, piso(x))]]
+    if c == 'A':
+        a, b, R = x + s, x + w - s, x + w
+        m1, m2 = medio(.56), medio(.56, h * .86)
+        return [[(x, piso(x))] + [(u, v + techo(u)) for u, v in arco(x + RE, RE, RE, pi)] + [(u, v + techo(u)) for u, v in arco(R - RE, RE, RE, 1.5 * pi)]
+                + [(R, piso(R)), (b, piso(b)), (b, m2(b)), (a, m2(a)), (a, piso(a))],
+                caja(a, b, baja(techo, h), m1, (RI,) * 4)]
+    if c == 'M':
+        a, b, R, k = x + s, x + w - s, x + w, x + w / 2
+        return [[(x, techo(x)), (a, techo(a)), (k, medio(.40)(k)), (b, techo(b)), (R, techo(R)), (R, piso(R)), (b, piso(b)), (b, medio(.34)(b)),
+                 (k, medio(.74)(k)), (a, medio(.34)(a)), (a, piso(a)), (x, piso(x))]]
     if c == 'B':
         m, d = .49, h * .40
         arriba = caja(x, x + w - 5, techo, medio(m), (0, RE, 7, 0))
@@ -62,8 +81,8 @@ def letra(c, x, w, techo, piso):
                  (x + q * .84, piso(0)), (x + q * .60, piso(0)), (x + q / 2, y(.52, x + q / 2)), (x + q * .40, piso(0)), (x + q * .16, piso(0))]]
 
 
-# La línea de los cerros: altura en cada borde de letra. Un solo corte recto por letra.
-CRESTA = [(0, .66), (1, .80), (2, 1.0), (3, .845), (4, .70), (5, .735), (6, .86), (7, .985), (8, .80)]
+# El perfil del valle: altura en cada borde de letra. Un solo corte recto por letra.
+CRESTA = [(0, 1.0), (1, .90), (2, .78), (3, .69), (4, .70), (5, .80), (6, .91), (7, .99)]
 
 
 def palabra(texto, alto, cresta, y=0, ancho=None):
@@ -82,15 +101,15 @@ def palabra(texto, alto, cresta, y=0, ancho=None):
 def svg(trazos, ancho, alto, cara=('#fffdf7', '#dcd5c9'), sombra=('#5a6672', '#17222f'), fondo=20):
     mezcla = lambda t: '#' + ''.join(f'{round(int(sombra[0][k:k+2],16)*(1-t)+int(sombra[1][k:k+2],16)*t):02x}' for k in (1, 3, 5))
     capas = ''.join(f'<use href="#l" x="{i*.7:.1f}" y="{i*.5:.1f}" fill="{mezcla(i/fondo)}"/>' for i in range(fondo, 0, -1))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 {ancho+fondo*.7+4:.0f} {alto+fondo*.5+4:.0f}" role="img" aria-label="Bogotown">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 {ancho+fondo*.7+4:.0f} {alto+fondo*.5+4:.0f}" role="img" aria-label="Medallo">'
             f'<defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="{cara[0]}"/><stop offset="1" stop-color="{cara[1]}"/></linearGradient>'
             f'<path id="l" fill-rule="evenodd" d="{trazos}"/></defs>{capas}<use href="#l" fill="url(#c)"/></svg>')
 
 
 if __name__ == '__main__':
     dist = Path(__file__).resolve().parents[2] / 'dist'
-    d, w = palabra('BOGOTOWN', 400, CRESTA)
+    d, w = palabra('MEDALLO', 400, CRESTA)
     (dist / 'logo.svg').write_text(svg(d, w, 400))
-    a, _ = palabra('BOGO', 300, [(0, .70), (1, .84), (2, 1.), (3, .86), (4, .74)], 0, 700)
-    b, _ = palabra('TOWN', 215, [(i, 1) for i in range(5)], 315, 700)
+    a, _ = palabra('MEDA', 300, [(0, 1.), (1, .88), (2, .76), (3, .80), (4, .92)], 0, 700)
+    b, _ = palabra('LLO', 215, [(i, 1) for i in range(4)], 315, 700)
     (dist / 'logo-alto.svg').write_text(svg(a + b, 700, 530))

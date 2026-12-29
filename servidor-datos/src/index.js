@@ -3,7 +3,7 @@
 // No guarda la dirección IP ni el agente de usuario completo. La IP sólo pasa por el freno de abuso, en memoria.
 import {CAMPOS,validar} from './campos.js'
 
-const ORIGENES=new Set(['https://bogo.town','https://www.bogo.town']),MAXIMO=8192
+const ORIGENES=new Set(['https://medallo.example','https://www.medallo.example']),MAXIMO=8192
 const columnas=Object.keys(CAMPOS)
 // envio va de 1 a 12 y sólo entra si es mayor que el guardado: ese es el tope por partida, y un aviso atrasado no pisa al nuevo.
 const GUARDAR=`INSERT INTO sesiones (dia,hora,creada,ultimo_aviso,pais,${columnas}) VALUES (date('now','-5 hours'),CAST(strftime('%H','now','-5 hours') AS INTEGER),unixepoch(),unixepoch(),?,${columnas.map(()=>'?')})

@@ -34,7 +34,7 @@ for(const f of [...readdirSync(dist).filter(f=>f.endsWith('.js')&&!f.endsWith('.
 assert.ok(llamadas>150,'sólo '+llamadas+' llamadas a tr()')
 
 // Los textos fijos de la página. Lo que no está en la lista es nombre propio o va igual.
-const IGUAL=/^(Bogotown( \W+ V[\d.]+)?|Bogotá \W+ Chicó|Carrera 16|Diagonal 92|Transversal 2|Parque El Virrey|TransMilenio|OpenStreetMap|English|Español|Esc|Gas|KM\/H)$/
+const IGUAL=/^(Medallo( \W+ V[\d.]+)?|Bogotá \W+ Chicó|Carrera 16|Diagonal 92|Transversal 2|Parque El Virrey|TransMilenio|OpenStreetMap|English|Español|Esc|Gas|KM\/H)$/
 const pagina=leer('index.html'),cuerpo=pagina.slice(pagina.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g,'')
 const entidad=s=>s.replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&').trim()
 for(const s of [...[...cuerpo.matchAll(/>([^<]+)</g)].map(m=>m[1]),...[...cuerpo.matchAll(/(?:aria-label|title|placeholder)="([^"]+)"/g)].map(m=>m[1])].map(entidad))

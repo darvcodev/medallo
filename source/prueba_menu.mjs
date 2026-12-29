@@ -93,7 +93,7 @@ for(const [v,espera] of Object.entries(VALORES)){
 
 // Lo que ve el jugador.
 const cuerpo=pagina.slice(pagina.indexOf('<body')),version=/<html[^>]* data-version="(V[\d.]+)"/.exec(pagina)[1]
-assert.ok(pagina.includes('<title>Bogotown: el juego de Bogotá en 3D</title>'))
+assert.ok(pagina.includes('<title>Medallo: el juego de Medellín en 3D</title>'))
 assert.ok(!cuerpo.includes(version),'el número de versión no va a la vista')
 for(const s of ['sitios73','id="credit"','Suavizado','Luz indirecta','rendimiento','Ortoimagen'])assert.ok(!cuerpo.includes(s),s+' no va en la página')
 assert.match(cuerpo,/id="cota" hidden/)

@@ -95,7 +95,7 @@ export function prueba(renderer,salida,p,finalizar,larga=false,informe=null){
     informe.completo?.()
    }
    salida.classList.add('resultado')
-   salida.textContent=lugar+'  ·  '+duracion/1000+' s  ·  '+(document.documentElement?.dataset.version||'Bogotown')+'\n'+(n*1000/ms).toFixed(1).replace('.',',')+' FPS  ·  P95 '+lento+' ms  ·  P99 '+cola+' ms\n'+
+   salida.textContent=lugar+'  ·  '+duracion/1000+' s  ·  '+(document.documentElement?.dataset.version||'Medallo')+'\n'+(n*1000/ms).toFixed(1).replace('.',',')+' FPS  ·  P95 '+lento+' ms  ·  P99 '+cola+' ms\n'+
     (larga?'50 a <100 ms · '+breves+'\n':'')+
     '≥100 ms · '+pausas+'  ·  Máx. '+Math.round(tiempos[n-1])+' ms'+detalle+'\n'+(cuadros?resumenCarga(coste,cuadros)+'\n'+hilo:'')+canvas.width+' × '+canvas.height+'  ·  '+ruta+'\nReflejos '+(cubosPintados-cubos)+'/'+n+resumenGPU+'\n'+(informe?'Pulsa Guardar diagnóstico':'Toca para jugar')
    gpu?.limpiar()
