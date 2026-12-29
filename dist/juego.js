@@ -5,6 +5,7 @@ import {precisa} from './profundidad.js'
 import {tr,region} from './idioma.js'
 import {offsetPuente} from './viaductos.js'
 import {paradasUrbanas} from './urbana.js'
+import {ACTIVO as MEDELLIN,NIVEL,LUGAR} from './medellin.js'
 import {nombrePaso} from './desniveles.js'
 import {superficiesSalto} from './salto.js'
 import {accion} from './accion.js'
@@ -278,6 +279,8 @@ paradasCiudad.push(
  ['Mirador de La Calera','Vía a La Calera, km 3',2608.7,-1181.2,-.9,.03],
  ['Peaje Los Patios','Vía a La Calera, km 6',4823.3,-829.9,2.43,.03]
 )
+// En Medellín sólo se ofrecen sus propios destinos.
+if(MEDELLIN)paradasCiudad.splice(0,Infinity,...paradasUrbanas.map(([,nombre,zona,...pose])=>[nombre,zona,...pose]))
 
 let inicio=inicios.get(larga?'parque93':probar?'reflejos':paseo?(ruta==='giro'?'giro':ruta==='angulo'?'plaza':'cercano'):opciones.get('lugar')),referencia=false,alturaVista=2.65
 // Enlaces del tablero. El juego nunca descarga el inventario de calles.
@@ -1366,14 +1369,14 @@ function tick(now){
   fachadas.actualizar({x:p.x,z:p.z,vx:p.v*sin(p.a),vz:-p.v*cos(p.a),dx:sin(p.a+p.aim),dz:-cos(p.a+p.aim)})
   if(now-uiTime>90){
    const volando=p.seat?.avion
-   if(pruebas&&volando)informar('#cota',tr('{n} m s. n. m.',{n:formatoAltura.format(Math.round(2550+p.seat.e.y))}))
+   if(pruebas&&volando)informar('#cota',tr('{n} m s. n. m.',{n:formatoAltura.format(Math.round(NIVEL+p.seat.e.y))}))
    else if(pruebas){
     const pct=pendiente(p.x,p.z,p.a)*100+(piso.nivelCamara(p.x+3*sin(p.a),p.z-3*cos(p.a))-piso.nivelCamara(p.x-3*sin(p.a),p.z+3*cos(p.a)))*100/6
-    informar('#cota',tr('{n} m s. n. m.',{n:formatoAltura.format(Math.round(2550+altura(p.x,p.z)+piso.offset))})+'   ·   '+(pct>.05?'↗ +':pct<-.05?'↘ −':'→ ')+tr('{n} %',{n:Math.abs(pct).toFixed(1).replace('.',coma)}))
+    informar('#cota',tr('{n} m s. n. m.',{n:formatoAltura.format(Math.round(NIVEL+altura(p.x,p.z)+piso.offset))})+'   ·   '+(pct>.05?'↗ +':pct<-.05?'↘ −':'→ ')+tr('{n} %',{n:Math.abs(pct).toFixed(1).replace('.',coma)}))
    }
    tableroBus.mostrar(piso.itinerario)
    informar('#road',hogar.adentro?hogar.lugar:piso.enMuseo?tr('Estación {nombre}',{nombre:'Museo Nacional'}):piso.enTerminal?tr('Aeropuerto El Dorado · {nivel}',{nivel:tr(piso.offset>9?'Nivel 3':piso.offset>4?'Salidas':'Llegadas')}):piso.enBus?tableroBus.titulo(piso.itinerario):piso.letreroCerro?piso.letreroCerro:piso.estacion?tr('Estación {nombre}',{nombre:piso.estacion.nombre}):tr(piso.offset< -1?nombrePaso(p.x,p.z)||'Deprimido de la 94':nombreVia()))
-   informar('#place .micro',abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
+   informar('#place .micro',MEDELLIN?LUGAR:abs(p.x)<131&&abs(p.z+115)<150?'Bogotá  /  Chicó':(p.x>345&&p.x<570&&p.z> -253&&p.z< -103?'Bogotá  /  Parque de la 93':tr('Bogotá  /  Distrito Capital')));informar('#km',String(Math.round(abs(p.v)*3.6)))
    const cerca=p.seat?null:vehiculoAccion(piso)
    const charlar=volando||piso.enBus?null:gente.etiqueta(),puesto=volando||charlar?null:puestoCercano(),comida=puesto&&COMIDAS[puesto.tipo]
    const cabina=volando?null:elevador(),casa=hogar.adentro?hogar.etiqueta():null

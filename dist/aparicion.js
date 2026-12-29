@@ -1,13 +1,15 @@
 // Dónde empieza el jugador: un punto al azar de tres manzanas con mucho detalle,
 // siempre con el cupé parqueado a unos pasos.
 // Contornos en metros del mapa del juego, por dentro de los andenes.
-export const ZONAS=[
+import {ACTIVO,zonasMedellin} from './medellin.js'
+const ZONAS_BOGOTA=[
  {clave:'parque',nombre:'Parque de la 93',contorno:[[367,-223],[541,-223],[541,-147],[365,-147]]},
  // El andén del centro comercial sobre la carrera 12, hasta la plazoleta de la 82.
  {clave:'andino',nombre:'Andino',contorno:[[411,1102],[437,985],[460,985],[452,1010],[440,1050],[434,1080],[430,1102]]},
  // La boca de la peatonal y el andén occidental de la 12.
  {clave:'zonat',nombre:'Zona T',contorno:[[385,1021],[409,1021],[419,985],[436,985],[412,1075],[398,1075],[404,1040],[385,1038]]}
 ]
+export const ZONAS=ACTIVO?zonasMedellin:ZONAS_BOGOTA
 export function dentro(x,z,contorno){
  let si=false
  for(let i=0,j=contorno.length-1;i<contorno.length;j=i++){

@@ -6,14 +6,15 @@ import {fondo} from './relieve.js'
 //
 // La textura se lee por vértice en los materiales iluminados, sin gastar un
 // muestreador del fragmento. Los cerros y las cajas lejanas la leen por su cuenta.
-const w=701,h=1056,paso=48,X0=400,Z0=432
+import {DX} from './medellin.js'
+const w=701,h=1056,paso=48,X0=400-DX/paso,Z0=432
 const ABIERTO=-9999,NOCHE=9999
 // Media sombra en metros de altura: el disco del sol a unos tres kilómetros.
 const bajo=-22,alto=6
 export const uniformsCerros={techoCerros:{value:null}}
 export const sombraCerrosGLSL=`
  uniform highp sampler2D techoCerros;
- float sobreCerro(vec3 p){return p.y-textureLod(techoCerros,(p.xz*(1./${paso}.)+vec2(${X0}.5,${Z0}.5))/vec2(${w}.,${h}.),0.).r;}
+ float sobreCerro(vec3 p){return p.y-textureLod(techoCerros,(p.xz*(1./${paso}.)+vec2(${(X0+.5).toFixed(1)},${Z0}.5))/vec2(${w}.,${h}.),0.).r;}
  float solCerros(vec3 p){return smoothstep(${bajo}.,${alto}.,sobreCerro(p));}
 `
 

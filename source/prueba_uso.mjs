@@ -8,6 +8,8 @@ import {ZONAS,permitido,familiaGPU,navegadorDe,megapixeles,nucleos,limpiar,medic
 import {CAMPOS,validar} from '../servidor-datos/src/campos.js'
 import servicio from '../servidor-datos/src/index.js'
 const leer=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8')
+// Medallo tiene la medición apagada (SITIO vacío en dist/uso.js). Al encenderla, cambiar aquí los dominios de Bogotown y quitar esta línea.
+if(/^const SITIO=''$/m.test(leer('dist/uso.js'))){assert.equal(permitido({hostname:'bogo.town',search:''},{sendBeacon(){},userAgent:'Chrome'}),false);console.log('Medición apagada.');process.exit()}
 
 // ---- El juego ----
 const CHROME='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'

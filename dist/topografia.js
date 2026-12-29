@@ -1,7 +1,10 @@
 // Los dos dibujos, cámara y reflejos, comparten una textura de cotas sin pérdida.
 // La retícula se repite por instancias. Sólo cambiamos sus orígenes al girar.
+import {DX} from './medellin.js'
 const w=701,h=1056,lado=16,paso=48
-const limites=[-400,-432]
+// Columna del horizonte que cae en x=0.
+const X0=400-DX/paso
+const limites=[-X0,-432]
 // Lo plano llega hasta donde lo tapa la bruma (atmosfera.js). Más allá sólo se
 // dibujan los cerros, con menos vértices interiores y sólo mirando desde abajo.
 const detalle=5300,cerca=9700,lejos=24000,cotaCerro=12
@@ -42,7 +45,7 @@ const vert=`
  }
  void main(){
   ivec2 original=ivec2(position.xy+inicio),i=min(original,fin);
-  vec2 delta=vec2(i-ivec2(400,432))*48.-cameraPosition.xz;
+  vec2 delta=vec2(i-ivec2(${X0},432))*48.-cameraPosition.xz;
   float d=length(delta),mezcla=0.;
   if(position.z>0.&&d>${detalle-1150}.){
    int paso=d>${cerca-1150}.?4:2;
@@ -52,14 +55,14 @@ const vert=`
    if(mezcla>=1.)i=destino;
   }
   float a=altura(i);
-  mundo=vec3(float(i.x-400)*48.,a,float(i.y-432)*48.);
+  mundo=vec3(float(i.x-(${X0}))*48.,a,float(i.y-432)*48.);
   normalCerro=normalEn(i,a);
   if(mezcla>0.&&mezcla<1.){
    int paso=d>${cerca-1150}.?4:2;
    ivec2 j=min((original/paso)*paso,fin);
    if(any(notEqual(i,j))){
     float y=altura(j);
-    mundo=mix(mundo,vec3(float(j.x-400)*48.,y,float(j.y-432)*48.),mezcla);
+    mundo=mix(mundo,vec3(float(j.x-(${X0}))*48.,y,float(j.y-432)*48.),mezcla);
     normalCerro=mix(normalCerro,normalEn(j,y),mezcla);
    }
   }
@@ -93,7 +96,7 @@ function rejilla(T,nx,nz,s,cantidad){
  }
  // La esfera común sólo se usa al ordenar las pasadas. La selección
  // de los parches de la cámara usa sus cajas con las cotas reales.
- geo.boundingSphere=new T.Sphere(new T.Vector3(-2400,0,4600),32000)
+ geo.boundingSphere=new T.Sphere(new T.Vector3(DX-2400,0,4600),32000)
  geo.setAttribute('position',new T.BufferAttribute(vertices,3))
  geo.setAttribute('inicio',new T.InstancedBufferAttribute(new Uint16Array(2*cantidad),2))
  geo.setIndex(new T.BufferAttribute(indices,1));geo.instanceCount=cantidad

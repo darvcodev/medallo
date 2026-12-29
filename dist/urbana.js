@@ -5,6 +5,8 @@ const terreno={"-19":[17,18],"-18":[2,5,17,19],"-17":[0,6,13,19],"-16":[0,9,13,2
 const rural={"-54":[9,11,15,15],"-53":[7,16],"-52":[4,16,48,50],"-51":[2,18,48,51],"-50":[1,19,49,53],"-49":[1,3,7,10,13,14,19,19,22,23,50,50],"-48":[1,3,7,8,14,14,20,25],"-47":[-1,2,8,8,19,21,24,26],"-46":[-2,0,25,26,65,65],"-45":[-11,-10,-3,-1,26,27,66,66],"-44":[-22,-12,-9,-8,-4,-2,27,28,61,61],"-43":[-23,-20,-16,-16,-13,-12,-7,-7,-4,-3,27,28,65,65],"-42":[-23,-20,-6,-3,27,28],"-41":[-22,-21,-6,-4,27,28,65,65],"-40":[-6,-4,26,28,65,65],"-39":[27,28],"-38":[-45,-43,27,28,63,63],"-37":[-52,-42,27,27],"-36":[-52,-47],"-35":[-52,-47],"-34":[-52,-47],"-33":[-52,-47],"-32":[-52,-47],"-31":[-52,-47],"-30":[-51,-47],"-29":[-51,-47],"-28":[-51,-47],"-27":[-51,-47],"-26":[-50,-49],"-25":[-50,-49],"-24":[-50,-49],"-23":[-50,-50],"-22":[-50,-50],"-20":[-36,-36],"-18":[-38,-37],"-14":[-44,-44],"-13":[-43,-41]}
 // Celdas que se cargan desde más cerca que las demás, en metros: las tapa el cerro (source/laCalera/celdas.py). Volando no cuenta.
 const alcances={"12_-6":1250,"12_-5":1150,"12_-4":1000,"13_-6":500,"13_-5":1400,"13_-4":1250,"14_-6":600,"14_-5":700,"14_-4":1000,"15_-6":950,"15_-5":900,"15_-4":600,"15_-3":750,"16_-5":850,"16_-4":500,"16_-3":650,"16_-2":850,"17_-5":1100,"17_-4":550,"17_-3":600,"17_-2":500,"18_-5":1350,"18_-4":1350,"18_-3":850,"18_-2":500,"19_-4":1500,"19_-3":1100,"19_-2":500,"20_-3":1300,"20_-2":500}
+import {ACTIVO,celdasMedellin,paginasMedellin,paradasMedellin} from './medellin.js'
+Object.assign(ciudad,celdasMedellin);Object.assign(terreno,paginasMedellin)
 function incluir(filas,i,j){
  const fila=filas[i]
  if(fila)for(let k=0;k<fila.length;k+=2)if(j>=fila[k]&&j<=fila[k+1])return true
@@ -14,7 +16,7 @@ export const sectorUrbano=(i,j)=>incluir(ciudad,i,j)
 export const sectorRural=(i,j)=>incluir(rural,i,j)
 export const alcanceCelda=id=>alcances[id]??Infinity
 export const paginaUrbana=(i,j)=>incluir(terreno,i,j)
-export const paradasUrbanas=[
+const paradasBogota=[
  [
   "aguadora",
   "Cerros de Usaquén · La Aguadora",
@@ -359,3 +361,4 @@ export const paradasUrbanas=[
   0.105
  ]
 ]
+export const paradasUrbanas=ACTIVO?paradasMedellin:paradasBogota

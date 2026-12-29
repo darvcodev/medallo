@@ -13,3 +13,6 @@ source/autos/capturas/
 source/armas/capturas/
 
 .wrangler/
+
+.venv/
+source/medellin/cache/

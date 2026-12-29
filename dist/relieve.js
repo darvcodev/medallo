@@ -1,4 +1,5 @@
 import {paginaUrbana} from './urbana.js'
+import {ACTIVO,DX} from './medellin.js'
 import {insistir} from './turnos.js'
 // Mosaico MDT de IDECA 2025. La altura interna usa 2550 m como origen vertical.
 // Las páginas de 3x3 celdas solapan 3 muestras a ambos lados para que el spline no cambie al cruzar.
@@ -52,14 +53,14 @@ export function cargarPagina(x,z){
 }
 export let fondo,revisionRelieve=0
 export async function cargarRelieve(){
- const [m]=await Promise.all([matriz('urbana/horizonte',701,1056,2),cargarPagina(0,-115),cargarPagina(480,-115)])
+ const [m]=await Promise.all([matriz(ACTIVO?'urbana/horizonteMedellin':'urbana/horizonte',701,1056,2),cargarPagina(0,-115),cargarPagina(480,-115)])
  fondo=m;revisionRelieve++
 }
 function mezcla(a,b,c,d,t){return (a+4*b+c+t*(3*(c-a)+t*(3*(a-2*b+c)+t*(-a+3*b-3*c+d))))/6}
 function fila(d,i,t){return mezcla(d[i-1],d[i],d[i+1],d[i+2],t)}
 export function lejana(x,z){
  if(!fondo)return 0
- const X=Math.min(699.999,Math.max(0,x/48+400)),Z=Math.min(1054.999,Math.max(0,z/48+432))
+ const X=Math.min(699.999,Math.max(0,(x-DX)/48+400)),Z=Math.min(1054.999,Math.max(0,z/48+432))
  const i=X|0,j=Z|0,t=X-i,k=j*701+i
  return (fondo[k]*(1-t)+fondo[k+1]*t)*(1-Z+j)+(fondo[k+701]*(1-t)+fondo[k+702]*t)*(Z-j)
 }

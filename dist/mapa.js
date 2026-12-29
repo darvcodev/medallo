@@ -1,3 +1,4 @@
+import {ACTIVO,DX} from './medellin.js'
 import {abreviar,rotular,reservar,distancia,colorMapa} from './cartografia.js'
 import {interiorMapa} from './cobertura.js'
 import {bloquesPintados} from './sueloPintado.js'
@@ -569,20 +570,23 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
   if(cargando||atlas)return
   fallo=false;cargando=true;mensaje(tr('Cargando vías…'))
   try{
-   const [datos,norte,urbana]=await Promise.all(['atlas','atlasNorte','urbana/atlas'].map(async ruta=>{
+   const [datos,norte,urbana]=await Promise.all(['atlas','atlasNorte',ACTIVO?'urbana/atlasMedellin':'urbana/atlas'].map(async ruta=>{
     const r=await fetch('ciudad/'+ruta+'.bin'+(ruta==='urbana/atlas'?'?atlas=c165b47ffc':''))
     if(!r.ok)throw Error(ruta+' HTTP '+r.status)
     return descomprimir(await r.arrayBuffer())
    }))
+   // En Medellín no salen las vías ni los sitios de Bogotá.
+   if(ACTIVO)for(const parte of [datos,norte])for(const lista of parte)lista.length=0
    for(const parte of [norte,urbana])for(let i=0;i<2;i++){
     for(const entrada of parte[i])datos[i].push(entrada)
    }
    atlas=await prepararAtlas(datos,urbana[2])
+   if(ACTIVO)atlas.lugares=atlas.lugares.filter(q=>typeof q[2]!=='number'||q[2]>DX-6000)
    const nuevas=new Set(paradas.map(([nombre])=>normalizar(nombre)))
    const todos=[...paradas,...atlas.lugares.filter(([nombre])=>!nuevas.has(normalizar(nombre)))]
    // Los visibles van primero para que su número no cambie al buscar.
-   atlas.visibles=todos.filter(([nombre])=>conPunto.has(nombre))
-   atlas.lugares=[...atlas.visibles,...todos.filter(([nombre])=>!conPunto.has(nombre))]
+   atlas.visibles=todos.filter(([nombre])=>ACTIVO?paradas.some(q=>q[0]===nombre):conPunto.has(nombre))
+   atlas.lugares=[...atlas.visibles,...todos.filter(q=>!atlas.visibles.includes(q))]
   }catch(e){fallo=true;console.warn('Atlas',e)}
   finally{
    cargando=false

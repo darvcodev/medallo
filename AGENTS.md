@@ -1,3 +1,5 @@
+> **Esto es Medallo, la versión de Medellín de Bogotown. Lee primero [MEDELLIN.md](MEDELLIN.md).** Lo que sigue es la guía del proyecto original.
+
 # Quick guide for agents
 
 Bogotown is Bogotá in 3D in the browser: Three.js r178 and hand-written JavaScript, with no framework and no build step. `dist/` **is** the game's source code, not build output: edit it there. `source/` has the scripts that generate data and models, and the tests.
