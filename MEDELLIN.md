@@ -43,7 +43,8 @@ Pasan las de idioma, menú, aparición, sombra de cerros, atlas y horizonte. No 
 7. Lugares hechos a mano: Parque Lleras, Provenza y Parque de El Poblado. Después el Metro en 3D, el Metrocable (partir de `cableBolivar.js`), el Centro, la Plaza Botero, Laureles y el Estadio.
 8. Quitar lo de Bogotá cuando ya nada lo use, para aligerar la descarga.
 9. Salas: desplegar `servidor/` y poner `PUBLICADO=true` en `multijugador.js`; mientras tanto el botón sólo sale con `?sala=nombre`. La dirección pública está en `index.html`, `datos.html`, `sitemap.xml`, `robots.txt` y `source/versionar_modulos.py`: cambiarla ahí si hay dominio propio.
-10. Video: `node source/marca/video.mjs CARPETA` graba las tomas y las une.
+10. Publicar: con los cambios en `main`, `bash source/publicar.sh` sube `dist/` a la rama `gh-pages`, que sirve GitHub Pages.
+11. Video: `node source/marca/video.mjs CARPETA` graba las tomas y las une.
 
 ## Reglas
 

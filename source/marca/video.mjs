@@ -11,18 +11,20 @@ import {join} from 'node:path'
 
 const CHROME=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const SITIO=process.env.SITIO||'http://localhost:8000/'
-export const FPS=30
+export const FPS=60
 const espera=ms=>new Promise(r=>setTimeout(r,ms))
 
-// Reloj de mentira: desde que se congela, cada cuadro vale exactamente 1/30 s.
+// Reloj de mentira: desde que se congela, cada cuadro vale exactamente 1/60 s.
+// La calidad queda fija: si no, el juego la baja al ver que grabar es lento.
 const RELOJ=`(()=>{
+ try{localStorage.setItem('bogota.calidad','alta')}catch{}
  const real=performance.now.bind(performance),raf=requestAnimationFrame.bind(window),fecha=Date.now.bind(Date)
  let fijo=null,fecha0=0,cola=[],id=1e6
  performance.now=()=>fijo??real()
  Date.now=()=>fijo===null?fecha():fecha0+fijo
  window.requestAnimationFrame=f=>fijo===null?raf(t=>fijo===null?f(t):cola.push(f)):(cola.push(f),++id)
  window.__congelar=()=>{fijo=real();fecha0=fecha()-fijo}
- window.__cuadro=()=>new Promise(ok=>{fijo+=1000/${FPS};const c=cola;cola=[];for(const f of c)f(fijo);raf(()=>ok(cola.length))})
+ window.__cuadro=()=>new Promise(ok=>{fijo+=1000/${FPS};const c=cola;cola=[];for(const f of c)f(fijo);raf(()=>raf(()=>ok(cola.length)))})
 })()`
 const GANCHO='camera.position.y+=altura(camera.position.x,camera.position.z)\n  jugador.animar(dt)'
 
@@ -84,17 +86,18 @@ export async function abrir({ancho=1920,alto=1080}={}){
 
 // ---- Tomas ----
 // camara(s, u): s segundos desde el comienzo de la toma y u de 0 a 1. Alturas en metros sobre el suelo. Corre dentro de la página.
-const DORADA=16.9,NOCHE=18.4
-const vuelo=(a,b,ma,mb,ha,hb,hm=8)=>`(s,u)=>{const m=(a,b)=>a+(b-a)*u;__volar([m(${a[0]},${b[0]}),m(${a[1]},${b[1]}),m(${ha},${hb})],[m(${ma[0]},${mb[0]}),m(${ma[1]},${mb[1]}),${hm}])}`
+const DORADA=16.9
+const vuelo=(a,b,ma,mb,ha,hb,hm=8)=>`(s,u)=>{const m=(a,b)=>a+(b-a)*u;__volar([m(${a[0]},${b[0]}),m(${a[1]},${b[1]}),m(__suelo(${a})+${ha},__suelo(${b})+${hb})],[m(${ma[0]},${mb[0]}),m(${ma[1]},${mb[1]}),m(__suelo(${ma}),__suelo(${mb}))+${hm}])}`
 export const TOMAS=[
  {nombre:'aerea',seg:5,lugar:'?lugar=lleras',hora:DORADA,limpia:true,camara:vuelo([19850,140],[19940,70],[20080,-70],[20130,-110],60,44)},
  {nombre:'lleras',seg:4,lugar:'?lugar=lleras',hora:15,limpia:true,teclas:['KeyW']},
  {nombre:'manejar',seg:6.5,lugar:'?calle=19588,60,0',hora:DORADA,carro:true,teclas:['KeyW']},
  {nombre:'provenza',seg:4.5,lugar:'?lugar=provenza',hora:17.4,limpia:true,camara:vuelo([20262,-2],[20243,-42],[20236,-70],[20228,-110],5.5,7,4)},
- {nombre:'noche',seg:4.5,lugar:'?lugar=lalinde',hora:NOCHE,limpia:true,camara:vuelo([19652,250],[19618,140],[19595,40],[19590,-60],13,11,5)},
  {nombre:'cierre',seg:5.5,lugar:'?lugar=poblado',hora:DORADA,limpia:true,cartel:true,camara:vuelo([19400,130],[19440,100],[19620,-60],[19650,-80],58,70,14)}
 ]
-const AYUDAS=`globalThis.__volar=(o,m)=>{const {camera:c,altura:h}=__juego;c.position.set(o[0],h(o[0],o[1])+o[2],o[1]);c.lookAt(m[0],h(m[0],m[1])+m[2],m[1]);c.updateMatrixWorld()}
+// El suelo se mide sólo en las puntas: siguiéndolo a cada paso, la cámara brincaba con cada desnivel.
+const AYUDAS=`globalThis.__cotas={};globalThis.__suelo=(x,z)=>__cotas[x+','+z]??=__juego.altura(x,z)
+globalThis.__volar=(o,m)=>{const {camera:c}=__juego;c.position.set(o[0],o[2],o[1]);c.lookAt(m[0],m[2],m[1]);c.updateMatrixWorld()}
 globalThis.__tecla=(code,si)=>dispatchEvent(new KeyboardEvent(si?'keydown':'keyup',{code}))`
 const CARTEL=`(()=>{const d=document.createElement('div');d.id='cartel';d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;font:600 34px system-ui;text-align:center;background:#0b151899;opacity:0'
  d.innerHTML='<img src="logo.svg" style="width:52%"><div>Medellín en 3D, en tu navegador · Beta</div><div style="font-size:30px;font-weight:600;line-height:1.5">Basado en Bogotown, de Julián Núñez<br>github.com/darvcodev/medallo</div>'
@@ -107,7 +110,9 @@ async function grabar(k,carpeta,muestra){
   await n.evaluar(`__juego.lighting(${t.hora})`)
   if(t.limpia)await n.tecla('KeyH','h')
   if(t.camara)await n.evaluar(`globalThis.__s=0;globalThis.__toma=()=>(${t.camara})(__s,__s/${t.seg})`)
-  await n.espera(6000)
+  await n.espera(5000)
+  // Una pasada previa por todo el recorrido: así cargan antes las cuadras, los árboles y las sombras.
+  if(t.camara){for(let q=0;q<=12;q++){await n.evaluar(`globalThis.__s=${q/12*t.seg}`);await n.espera(350)}await n.evaluar('globalThis.__s=0');await n.espera(1500)}
   if(t.carro){await n.tecla('KeyE','e');await n.espera(2500)}
   if(t.cartel)await n.evaluar(CARTEL)
   await n.evaluar('__congelar()')
@@ -127,7 +132,7 @@ function unir(carpeta){
  for(let i=1;i<usar.length;i++){filtro+=`[${previo}][${i}:v]xfade=transition=fade:duration=${F}:offset=${(largo-F).toFixed(3)}[v${i}];`;previo='v'+i;largo+=usar[i].seg-F}
  filtro+=`[${previo}]fade=t=in:d=0.4,fade=t=out:st=${(largo-.6).toFixed(3)}:d=0.6,format=yuv420p[v]`
  const sal=join(carpeta,'medallo-beta.mp4')
- const r=spawnSync('ffmpeg',[...args.map(String),'-filter_complex',filtro,'-map','[v]','-c:v','libx264','-crf','18','-preset','medium','-movflags','+faststart',sal],{stdio:'inherit'})
+ const r=spawnSync('ffmpeg',[...args.map(String),'-filter_complex',filtro,'-map','[v]','-c:v','libx264','-crf','20','-preset','slow','-maxrate','20M','-bufsize','30M','-movflags','+faststart',sal],{stdio:'inherit'})
  if(r.status)throw Error('ffmpeg falló')
  console.log(sal,largo.toFixed(1)+' s')
 }
