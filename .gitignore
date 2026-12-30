@@ -16,3 +16,6 @@ source/armas/capturas/
 
 .venv/
 source/medellin/cache/
+
+# Video para redes: pesa mucho y se vuelve a grabar con source/marca/video.mjs
+capturas/*.mp4

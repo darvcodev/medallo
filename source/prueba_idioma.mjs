@@ -42,7 +42,7 @@ for(const s of [...[...cuerpo.matchAll(/>([^<]+)</g)].map(m=>m[1]),...[...cuerpo
 assert.equal([...cuerpo.matchAll(/data-idioma="(es|en)"/g)].length,4,'el selector va en la pausa y en la carga')
 
 // Los encargos se escriben como datos y se traducen al mostrarlos.
-for(const m of leer('misiones.js').matchAll(/\b(?:titulo|frase|texto):'((?:\\.|[^'\\\n])*)'/g))exige(limpio(m[1]),'misiones.js')
+for(const f of ['misiones.js','misionesMedellin.js'])for(const m of leer(f).matchAll(/\b(?:titulo|frase|texto):'((?:\\.|[^'\\\n])*)'/g))exige(limpio(m[1]),f)
 
 // Cada traducción conserva sus huecos y sus etiquetas.
 const marcas=s=>[...s.matchAll(/\{\w+\}|<\/?\w+/g)].map(m=>m[0]).sort().join()

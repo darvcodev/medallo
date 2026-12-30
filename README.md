@@ -1,8 +1,10 @@
 # Medallo
 
-**Medellín en 3D, directo en tu navegador.** Camina por El Poblado, sube por las lomas de Provenza, maneja por la 10 o recorre las pendientes del Valle de Aburrá, solo o con amigos — gratis, en código abierto y sin instalar nada.
+**Medellín en 3D, directo en tu navegador.** Camina por El Poblado, sube las lomas de Provenza o maneja por la 10. Es gratis, de código abierto y no hay que instalar nada.
 
-> *Medellín in 3D, right in your browser. An open-source WebGL 2 open-world game built on [Three.js](https://threejs.org) and open map data, adapted from [Bogotown](https://github.com/juliannunezbarrero/bogotown) by Julián Núñez. [Jump to English quickstart ↓](#english-quickstart)*
+**Inspirado en [Bogotown](https://bogo.town) y construido sobre [su código](https://github.com/juliannunezbarrero/bogotown), de [Julián Núñez](https://x.com/JulianNunezB).** Él hizo Bogotá y abrió el motor con licencia MIT; Medallo lo lleva a Medellín. Es un proyecto independiente, no una versión oficial.
+
+> *Medallo is Medellín, Colombia in 3D in your browser: an open-source, open-world beta built on [Bogotown](https://github.com/juliannunezbarrero/bogotown) by Julián Núñez. [English quickstart ↓](#english-quickstart)*
 
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-ffdb61?style=flat-square&labelColor=122022)](LICENSE)
 [![Datos OpenStreetMap](https://img.shields.io/badge/mapa-OpenStreetMap%20ODbL-78ebd3?style=flat-square&labelColor=122022)](CREDITS.md)
@@ -13,6 +15,19 @@
 
 ---
 
+## Estado: beta
+
+Ya puedes caminar, manejar, hacer 9 encargos, trabajar al volante y viajar por el mapa dentro de un cuadro de 2,8 × 2,8 km. Todavía falta:
+
+- **Alturas reales:** OpenStreetMap solo trae los pisos de 84 de los 4.237 edificios. Los demás son estimados y se ven bajos.
+- **Metro y Metrocable:** aún no hay viaducto, estaciones ni trenes.
+- **Juego en línea:** el código existe, pero no hay un servidor de salas publicado.
+- **Rasgos de Bogotá:** tiendas, casas y algunos textos y fachadas vienen del juego original.
+
+¿Algo se ve mal? [Abre un *issue*](https://github.com/darvcodev/medallo/issues) con el lugar y una captura.
+
+---
+
 ## Qué trae adentro
 
 - **El piloto de El Poblado y Provenza (2,8 × 2,8 km / 121 celdas)** generado a partir de datos abiertos de OpenStreetMap y el relieve real del Valle de Aburrá (SRTM): **4.237 edificios, 2.240 tramos viales y 14 barrios**.
@@ -20,7 +35,7 @@
 - **Tráfico vivo y vehículos:** carros, taxis, motos, bicicletas y peatones que suben y bajan las faldas de Medellín.
 - **Cualquier hora del día:** luz física continua desde la madrugada hasta el atardecer dorado y la noche iluminada, con sombras dinámicas y reflejos en tiempo real.
 - **Atlas interactivo de Medellín (`G`):** busca cualquier calle, carrera, barrio o cruce (por ejemplo, `10 con 43A`) y viaja en un clic.
-- ** Español e inglés**, controles táctiles en celular, soporte completo de mando (Xbox / PlayStation) y salas multijugador en Cloudflare Workers.
+- **Español e inglés**, controles táctiles en celular y soporte de mando (Xbox / PlayStation).
 
 ---
 
@@ -126,7 +141,7 @@ El renderizado usa [Three.js](https://threejs.org) r178; el resto es JavaScript 
 
 ## Hoja de ruta abierta: ¡armemos toda Medellín!
 
-El piloto de El Poblado y Provenza ya es jugable de punta a punta, y buscamos manos paisas, colombianas y de cualquier parte para llevar **Medallo** a todo el Valle de Aburrá:
+El piloto de El Poblado y Provenza ya se puede jugar, y buscamos manos paisas, colombianas y de cualquier parte para llevar **Medallo** a todo el Valle de Aburrá:
 
 - [x] Marca **MEDALLO** con el corte topográfico del Valle de Aburrá, portada 3D propia y tren del Metro en la carga.
 - [x] Generador reproducible OpenStreetMap + SRTM y piloto jugable de **El Poblado y Provenza** (121 celdas, 4.237 edificios, 2.240 vías).
@@ -135,7 +150,8 @@ El piloto de El Poblado y Provenza ya es jugable de punta a punta, y buscamos ma
 - [ ] **Alturas reales de torres** integrando fuentes abiertas con licencia verificada.
 - [ ] **Hitos modelados a mano:** Parque Lleras, Provenza, Plaza Botero, Palacio de la Cultura Rafael Uribe Uribe, Laureles, Estadio Atanasio Girardot, Pueblito Paisa y Comuna 13.
 - [ ] **Ampliar la cobertura** a todo Medellín, Envigado, Sabaneta, Itagüí y Bello.
-- [ ] **Misiones, tiendas, radio y voces en habla paisa**, más los tramos reales de la Ciclovía de Medellín.
+- [x] Nueve encargos en El Poblado, con personajes paisas.
+- [ ] **Tiendas, radio y voces en habla paisa**, más los tramos reales de la Ciclovía de Medellín.
 
 ¿Quieres sumar un barrio, modelar el Metro o mejorar las laderas? Lee **[CONTRIBUTING.md](CONTRIBUTING.md)** y **[MEDELLIN.md](MEDELLIN.md)** y manda tu *pull request*.
 

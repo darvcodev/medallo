@@ -14,8 +14,10 @@ import {arsenal,pesos} from './arsenal.js'
 import {traffic} from './cars.js'
 import {tr,habla} from './idioma.js'
 import {doble,glifo,segun} from './leyendas.js'
+import {ACTIVO} from './medellin.js'
+import {lugaresMedellin,misionesMedellin} from './misionesMedellin.js'
 
-const LUGARES={
+const LUGARES=ACTIVO?lugaresMedellin:{
  parque93:{x:393,z:-139.2,nombre:'Parque de la 93'},
  virrey:{x:94.9,z:432.1,nombre:'Parque El Virrey'},
  torre90:{x:-112,z:289,nombre:'Torre de la 90'},
@@ -31,7 +33,7 @@ const ir=(lugar,extra={})=>({tipo:'ir',lugar,...extra})
 const carro=()=>({tipo:'carro'})
 // modelo: 0 casual hombre, 1 casual mujer, 2 ejecutivo, 3 ejecutiva. persona: archivo
 // de una persona realista (calle/*.bin); sin ella sale una de la clase `modelo`.
-const MISIONES=[
+const MISIONES=ACTIVO?misionesMedellin:[
  {id:'paseo',titulo:'Primer paseo',pago:5000,
   personaje:{nombre:'Don Hernando',modelo:0,persona:'hombre03',x:-8.9,z:-164.5},
   frase:'¡Quiubo, mijo! ¿Me hace un favor? Camine hasta el Parque de la 93 y me cuenta si ya pusieron el árbol de Navidad.',

@@ -37,12 +37,13 @@ Pasan las de idioma, menú, aparición, sombra de cerros, atlas y horizonte. No 
 1. ~~Correr `bash medellin.sh` y revisar `LUGARES`~~: hecho. Seguir recorriendo y anotando en "Se ve mal".
 2. Pisos: donde OSM no los trae, se suponen por el área. Comparar con `--catastro`. La página de esa capa no dice la licencia: no publicar esos datos sin confirmarla con la Alcaldía.
 3. Lomas: revisar pendientes y calles. SRTM mide sobre techos y copas, y puede inventar escalones entre torres. Las cotas de más de unos 100 m sobre `NIVEL` se pintan como monte de lejos (`selva` en `cerros.js`): hay que subir ese umbral, porque en Medellín allá hay barrios.
-4. Misiones, encargos, casas, armería, taxis y tiendas: siguen ubicados en Bogotá. Moverlos (`misiones.js`, `personajes.js`, `casas.js`, `armeria.js`, `vendedores.js`).
+4. Casas, armería, tiendas y hospitales: siguen ubicados en Bogotá. Moverlos (`casas.js`, `armeria.js`, `vendedores.js`, `urgencias.js`). Los encargos ya están en `misionesMedellin.js`; el taxi y los domicilios funcionan solos.
 5. Textos: buscar `Bogot`, `TransMilenio`, `Monserrate` y voces de la calle; pasar al habla paisa. Ciclovía: averiguar los horarios de Medellín.
 6. ~~Portada: captura real del piloto de Medellín (`dist/portada.webp`, `dist/portada-og.jpg`) y tren del Metro de Medellín en la barra de carga~~: hecho.
 7. Lugares hechos a mano: Parque Lleras, Provenza y Parque de El Poblado. Después el Metro en 3D, el Metrocable (partir de `cableBolivar.js`), el Centro, la Plaza Botero, Laureles y el Estadio.
 8. Quitar lo de Bogotá cuando ya nada lo use, para aligerar la descarga.
-9. Antes de publicar en dominio propio: cambiar `medallo.example` por el dominio definitivo y desplegar el servidor de salas (`servidor/`). `CREDITS.md` y `dist/datos.html` ya incluyen las fuentes abiertas del piloto de Medellín.
+9. Salas: desplegar `servidor/` y poner `PUBLICADO=true` en `multijugador.js`; mientras tanto el botón sólo sale con `?sala=nombre`. La dirección pública está en `index.html`, `datos.html`, `sitemap.xml`, `robots.txt` y `source/versionar_modulos.py`: cambiarla ahí si hay dominio propio.
+10. Video: `node source/marca/video.mjs CARPETA` graba las tomas y las une.
 
 ## Reglas
 

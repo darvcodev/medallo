@@ -22,10 +22,12 @@ import {doble,glifo,segun} from './leyendas.js'
 const opciones=new URLSearchParams(location.search)
 // Las salas son propias, nunca las de Bogotown: en local, `npx wrangler dev` en servidor/ (puerto 8787); publicado, salas.<dominio>.
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-const SERVIDOR=LOCAL?'ws://localhost:8787':'wss://salas.'+location.hostname.replace(/^www\./,'')
+const SERVIDOR=LOCAL?'ws://localhost:8787':'wss://salas.'+(location.hostname||'').replace(/^www\./,'')
 function preferencia(clave){
  try{return localStorage.getItem('bogotown.'+clave)||''}catch{return ''}
 }
+// Todavía no hay servidor de salas publicado: el botón sólo sale con ?sala=nombre. Al publicar uno, poner true.
+const PUBLICADO=false,CON_SALAS=PUBLICADO||opciones.has('sala')
 const ENVIO=.1,PREMIO=2000,CUPO=50
 // Se dibuja con un pequeño atraso, entre dos posiciones conocidas: así el paso y los carros van parejos aunque la red no.
 const ATRASO=.14,ADELANTO=.25
@@ -74,7 +76,7 @@ export function multijugador({T,scene,p,altura,piso,say,hud,salud,sonar,liberar,
   abrir.textContent=abierto?tr('Ocultar panel ×'):yo?tr('Mi sala'):tr('Jugar en línea')
  }
  abrir.onclick=()=>mostrar(panel.hidden)
- hud.appendChild(abrir)
+ if(CON_SALAS)hud.appendChild(abrir)
  mostrar(opciones.has('sala'))
  // Que escribir el nombre no mueva al jugador ni dispare atajos
  for(const ev of ['keydown','keyup'])panel.addEventListener(ev,e=>e.stopPropagation())

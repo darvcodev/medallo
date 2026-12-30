@@ -25,12 +25,12 @@ inicio=html.index('<link rel="modulepreload"')
 nuevo=html[:inicio]+insercion+html[inicio:]
 # La portada en inglés, /en: sólo cambia lo que leen Google y las redes. Los textos del juego los traduce idioma.js.
 INGLES=[('<html lang="es"','<html lang="en"',1),
- ('<link rel="canonical" href="https://medallo.example/">','<link rel="canonical" href="https://medallo.example/en">',1),
- ('<meta property="og:url" content="https://medallo.example/">','<meta property="og:url" content="https://medallo.example/en">',1),
+ ('<link rel="canonical" href="https://darvcodev.github.io/medallo/">','<link rel="canonical" href="https://darvcodev.github.io/medallo/en">',1),
+ ('<meta property="og:url" content="https://darvcodev.github.io/medallo/">','<meta property="og:url" content="https://darvcodev.github.io/medallo/en">',1),
  ('og:locale" content="es_CO"','og:locale" content="en_US"',1),('og:locale:alternate" content="en_US"','og:locale:alternate" content="es_CO"',1),
  ('Medallo: el juego de Medellín en 3D','Medallo: a 3D open-world game set in Medellín',2),
- ('Explora Medellín en 3D a pie, en carro o en Metro. Juega gratis, solo o con amigos, desde el navegador y sin instalar nada.',
-  'Explore Medellín in 3D on foot, by car or on the Metro. Play free, alone or with friends, in your browser with nothing to install.',3),
+ ('Explora Medellín en 3D a pie, en carro o en moto. Beta gratuita basada en Bogotown, desde el navegador y sin instalar nada.',
+  'Explore Medellín in 3D on foot, by car or by motorcycle. A free beta based on Bogotown, in your browser with nothing to install.',3),
  ('Letrero de Medallo sobre la ciudad, con las montañas detrás','Medallo sign over the city, with the mountains behind',1),
  ('"Mundo abierto","Simulación"','"Open world","Simulation"',1),('"Navegador web"','"Web browser"',1),
  ('Cualquiera con un navegador compatible con WebGL 2','Any with a WebGL 2 browser',1)]
