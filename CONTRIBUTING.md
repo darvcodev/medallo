@@ -1,22 +1,22 @@
-# Contributing to Bogotown
+# Contribuir a Medallo / Contributing to Medallo
 
-Thanks for helping. Changes come in through pull requests, and the maintainer reviews and merges them.
+Gracias por sumarte a construir **Medallo** (Medellín en 3D en el navegador), basado en [Bogotown](https://github.com/juliannunezbarrero/bogotown) de Julián Núñez. Los cambios entran por *pull requests*.
 
-1. Fork the repo and create a branch.
-2. Change one thing per pull request.
-3. Run `node source/probar.mjs`. If you touched the map or the modules in `dist/`, run `node source/al_dia.mjs` first.
-4. In the pull request, say what changes, how you tested it and on what device. If it is something you can see, add a before and after screenshot.
+1. Haz *fork* del repositorio y crea una rama para tu cambio.
+2. Haz un solo tema por *pull request* (un edificio o parque de Medellín, una mejora del relieve, textos paisas, vehículos del Metro/Metrocable, etc.).
+3. Si tocaste archivos en `dist/`, corre `python3 source/versionar_modulos.py` para actualizar el *import map*, `dist/version.js` y `dist/en.html`, y luego `node source/probar.mjs idioma` y `node source/probar.mjs menu` (lee antes [MEDELLIN.md](MEDELLIN.md): no corras `source/al_dia.mjs` con el mapa de Medellín activo).
+4. En el *pull request* explica qué cambia, cómo lo probaste y en qué equipo. Si es algo visual, adjunta captura del antes y el después.
 
-You can write issues and pull requests in English or Spanish.
+Puedes abrir *issues* y *pull requests* en español o en inglés.
 
-If an AI assistant writes the commits, check that they carry your name and your GitHub email. Otherwise GitHub credits the assistant and not you.
+Si usas un asistente de IA para hacer commits, revisa que lleven tu nombre y el correo de tu cuenta de GitHub.
 
-## What to take care of
+## Qué cuidar
 
-- **Performance.** The city is built while the player moves. If you add geometry, say how heavy it is.
-- **Sources.** Any new data, model, texture or sound needs a license that lets us use it, and a line in [CREDITS.md](CREDITS.md). Do not add photos, maps or models without permission.
-- **Language.** Code and comments are in Spanish. Text the player reads goes through `tr()` and has its translation in `dist/ingles.js`.
-- **Children.** They cannot be harmed in the game. Do not place them where there are cars or bullets.
-- **Generated files.** Some of the data in `dist/` comes from a script in `source/`. Change the script, not the result.
+- **Rendimiento.** La ciudad se arma cuadro a cuadro mientras te mueves. No hagas trabajo pesado en un solo fotograma ni subas distancias fuera de `dist/nivelGrafico.js`.
+- **Fuentes y licencias.** Todo dato, modelo, textura o sonido nuevo debe tener una licencia libre compatible y una línea en [CREDITS.md](CREDITS.md). No subas datos sin licencia abierta confirmada (por ejemplo, capas cuyo portal no especifique términos de reutilización).
+- **Idioma.** El código y los comentarios van en español. Los textos de la interfaz pasan por `tr()` y llevan su traducción en `dist/ingles.js`. La ciudad y sus avisos hablan español.
+- **Niños.** No pueden sufrir daño en el juego. No los ubiques donde haya carros o disparos.
+- **Archivos generados.** Las celdas de Medellín (`dist/ciudad/urbana/`) y `dist/medellin.js` salen de `source/medellin/generar.py`. Cambia el generador, no el archivo resultante.
 
-Merged pull requests are published at [bogo.town](https://bogo.town). What you contribute is released under the project's MIT license.
+Lo que aportes al código se publica bajo la licencia [MIT](LICENSE) del proyecto.

@@ -15,7 +15,7 @@ CX = 78                                     # celda del origen; DX es múltiplo 
 DX = CX * 256
 NIVEL = 1480                                # altura sobre el mar de la cota 0
 NOMBRE = 'El Poblado'
-MEDIO = 4                                   # celdas a cada lado del origen: 9x9, 2,3 km de lado
+MEDIO = 5                                   # celdas a cada lado del origen: 11x11, 2,8 km de lado
 C, S = .889, .4579
 
 
@@ -37,9 +37,9 @@ def celdas(): return {(i, j) for i in range(CX - MEDIO, CX + MEDIO + 1) for j in
 # Dónde aparece el jugador y a dónde puede viajar: (clave, nombre, lat, lon). Coordenadas aproximadas: revisar contra OSM.
 LUGARES = [
     ('lleras', 'Parque Lleras', 6.2088, -75.5676),
-    ('poblado', 'Parque de El Poblado', 6.2103, -75.5711),
+    ('poblado', 'Parque de El Poblado', 6.21045, -75.57097),
     ('provenza', 'Provenza', 6.2079, -75.5655),
-    ('lalinde', 'Parque Lineal La Presidenta', 6.2069, -75.5695),
-    ('metropoblado', 'Estación Poblado · Metro', 6.2126, -75.5780),
+    ('lalinde', 'Parque Lineal La Presidenta', 6.20775, -75.56982),
+    ('metropoblado', 'Estación Poblado · Metro', 6.21198, -75.57812),
 ]
 INICIOS = ('lleras', 'poblado', 'provenza')

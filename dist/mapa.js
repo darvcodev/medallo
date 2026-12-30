@@ -282,7 +282,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  const ciudad=crear('button',tr('Mapa')),detalle=crear('button',tr('Foto de Chicó'))
  tabs.setAttribute('role','group');tabs.setAttribute('aria-label',tr('Escala del mapa'))
  const hombro=b=>{const k=crear('kbd',null,'solo-mando');k.dataset.b=b;return k}
- tabs.append(hombro('LB'),ciudad,detalle,hombro('RB'));panel.prepend(tabs)
+ if(!ACTIVO){tabs.append(hombro('LB'),ciudad,detalle,hombro('RB'));panel.prepend(tabs)}
  const busqueda=crear('input')
  busqueda.type='search';busqueda.id='buscarVia';busqueda.placeholder=tr('Buscar lugar o vía');busqueda.autocomplete='off'
  busqueda.setAttribute('aria-label',tr('Buscar lugar o vía'))
@@ -601,8 +601,8 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
   foto.style.backgroundImage=local()?'url(ortofoto.webp)':''
   guia.innerHTML=local()?tr('Selecciona una parada'):doble(tr('Arrastra o toca una vía'),tr('Elige una vía o una parada'))
   controles.hidden=escala.hidden=flecha.hidden=local()
-  busqueda.value='';busqueda.placeholder=local()?tr('Buscar parada'):tr('Lugar, vía o cruce (11 con 82)')
-  pie.innerHTML=local()?tr('Foto aérea: SDP / IDECA'):'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Catastro Bogotá'
+  busqueda.value='';busqueda.placeholder=local()?tr('Buscar parada'):tr(ACTIVO?'Lugar, vía o cruce (10 con 43A)':'Lugar, vía o cruce (11 con 82)')
+  pie.innerHTML=local()?tr('Foto aérea: SDP / IDECA'):'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · '+(ACTIVO?'Terrain Tiles (SRTM)':'Catastro Bogotá')
   mensaje(local()||atlas?'':tr('Cargando vías…'))
   if(!local()&&!atlas)cargar()
   filtrar()
@@ -686,7 +686,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
  mas.onclick=()=>aplicarZoom(zoom*2);menos.onclick=()=>aplicarZoom(zoom/2)
  centrar.onclick=()=>{zoom=40;cx=p.x;cz=p.z;centrarVista();seleccionarPunto(null)}
  ciudad.onclick=()=>seleccionar('ciudad');detalle.onclick=()=>seleccionar('chico')
- inicio.onclick=()=>ir(partida)
+ inicio.onclick=()=>ir(ACTIVO&&paradas[0]||partida)
  busqueda.oninput=()=>{seleccionarPunto(null);filtrar()}
  busqueda.onkeydown=e=>{
   if(e.key==='Enter'&&elementos.length){e.preventDefault();elementos[Math.max(0,destacada)].op.click();viajarYa.focus({preventScroll:true})}
@@ -735,7 +735,7 @@ export function mapa(p,cambiar,viajar,paradas=[],extras=()=>[],sectores=()=>[],e
    if(!elegido){alternar();return}
    seleccionarPunto(null)
   }
-  if(e.lb&&local()||e.rb&&!local()){
+  if(!ACTIVO&&(e.lb&&local()||e.rb&&!local())){
    seleccionar(local()?'ciudad':'chico')
    fila=0;alCursor(p.x,p.z);activar(local()?'lista':'cursor')
   }

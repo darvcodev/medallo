@@ -1,6 +1,6 @@
 # De Bogotown a Medallo
 
-Meta: el mismo juego, con la misma portada, menús y mecánicas, en Medellín. Primero un piloto de El Poblado y Provenza (2,3 x 2,3 km); luego el resto.
+Meta: el mismo juego, con la misma portada, menús y mecánicas, en Medellín. Primero un piloto de El Poblado y Provenza (2,8 x 2,8 km); luego el resto.
 
 ## Cómo está armado
 
@@ -16,23 +16,33 @@ Meta: el mismo juego, con la misma portada, menús y mecánicas, en Medellín. P
 
 - La base abre sin errores con la marca Medallo.
 - El generador y el juego funcionan de punta a punta con un barrio inventado en una ladera: calles con pendiente, edificios, carros, peatones, minimapa y viaje.
-- **Sin probar: las descargas reales y el aspecto de El Poblado de verdad.** Los servicios de mapas no se podían alcanzar desde donde se preparó esto. `--catastro` tampoco se ha corrido contra el servicio real.
+- Con datos reales (29 de diciembre de 2026): 121 celdas, 4.237 edificios, 2.240 vías y 14 barrios. Se abrieron los cinco lugares y dos lomas, sin errores del juego. Las cotas van bien (Lleras 1.551 m, Metro 1.493 m); la pendiente mediana es 5 % y la máxima 39 %.
+- Hace falta Python 3.10 o más (Shapely 2.1); `medellin.sh` lo busca solo.
+- **Sin probar:** `--catastro` contra el servicio real.
+
+## Se ve mal
+
+- Edificios demasiado bajos: OSM sólo trae los pisos de 84 de 4.237. El resto se supone de 2 a 6, y El Poblado es de torres. Es lo que más lo aleja de la realidad.
+- Las quebradas salen como una cinta de agua sobre el pasto, sin cañada ni árboles (visto desde la Transversal Superior).
+- Lotes de ladera pelados: pasto liso donde hay bosque y jardines.
+- No hay viaducto ni estación del Metro: en el punto de la estación sólo está la Avenida Regional.
+- ~~En pantallas angostas el letrero MEDALLO de la portada se corta a la izquierda~~: corregido en `dist/index.html`.
 
 ## Pruebas
 
-Pasan las de idioma, menú, aparición, sombra de cerros, atlas y horizonte. No se corrió la tanda completa. Algunas (por ejemplo `prueba_urbana.mjs`) copian `relieve.js` o `urbana.js` a una carpeta temporal y fallan porque no copian `medellin.js`: hay que agregarlo a su lista.
+Pasan las de idioma, menú, aparición, sombra de cerros, atlas y horizonte. No se corrió la tanda completa. Con el piloto encendido fallan `urbana`, `sombraCerros`, `atlas_urbano` y `horizonte`: comprueban datos de Bogotá; apagado, pasan. La de horizonte avisa además que 29 torres de Medellín no están en la silueta lejana.
 
 ## Falta, en orden
 
-1. Correr `bash medellin.sh`, recorrer el piloto y anotar lo que se vea mal. Revisar en OSM las coordenadas de `LUGARES`: son aproximadas.
+1. ~~Correr `bash medellin.sh` y revisar `LUGARES`~~: hecho. Seguir recorriendo y anotando en "Se ve mal".
 2. Pisos: donde OSM no los trae, se suponen por el área. Comparar con `--catastro`. La página de esa capa no dice la licencia: no publicar esos datos sin confirmarla con la Alcaldía.
 3. Lomas: revisar pendientes y calles. SRTM mide sobre techos y copas, y puede inventar escalones entre torres. Las cotas de más de unos 100 m sobre `NIVEL` se pintan como monte de lejos (`selva` en `cerros.js`): hay que subir ese umbral, porque en Medellín allá hay barrios.
 4. Misiones, encargos, casas, armería, taxis y tiendas: siguen ubicados en Bogotá. Moverlos (`misiones.js`, `personajes.js`, `casas.js`, `armeria.js`, `vendedores.js`).
 5. Textos: buscar `Bogot`, `TransMilenio`, `Monserrate` y voces de la calle; pasar al habla paisa. Ciclovía: averiguar los horarios de Medellín.
-6. Portada: el letrero ya dice MEDALLO, pero la foto es del centro de Bogotá y el bus es un TransMilenio. Hacer una captura del piloto (`source/marca/portada.py`) y dibujar el Metro. También `portada-og.jpg`.
-7. Lugares hechos a mano: Parque Lleras, Provenza y Parque de El Poblado. Después el Metro, el Metrocable (partir de `cableBolivar.js`), el Centro, la Plaza Botero, Laureles y el Estadio.
+6. ~~Portada: captura real del piloto de Medellín (`dist/portada.webp`, `dist/portada-og.jpg`) y tren del Metro de Medellín en la barra de carga~~: hecho.
+7. Lugares hechos a mano: Parque Lleras, Provenza y Parque de El Poblado. Después el Metro en 3D, el Metrocable (partir de `cableBolivar.js`), el Centro, la Plaza Botero, Laureles y el Estadio.
 8. Quitar lo de Bogotá cuando ya nada lo use, para aligerar la descarga.
-9. Antes de publicar: dominio propio (hoy hay `medallo.example` de relleno), `CREDITS.md` y `datos.html` con las fuentes de Medellín, y el servidor de salas (`servidor/`).
+9. Antes de publicar en dominio propio: cambiar `medallo.example` por el dominio definitivo y desplegar el servidor de salas (`servidor/`). `CREDITS.md` y `dist/datos.html` ya incluyen las fuentes abiertas del piloto de Medellín.
 
 ## Reglas
 

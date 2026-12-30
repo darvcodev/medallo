@@ -1,8 +1,15 @@
 # Credits and licenses
 
-The [MIT](LICENSE) license covers our own code. Everything on this page keeps the license chosen by its authors.
+**Medallo** is an open-source adaptation of **[Bogotown](https://github.com/juliannunezbarrero/bogotown)** (by Julián Núñez and contributors) to Medellín, Colombia. The [MIT](LICENSE) license covers our own code and preserves the original Bogotown copyright notice. Everything on this page keeps the license chosen by its authors.
 
-## Map and data
+## Medellín map and data (pilot: El Poblado & Provenza)
+
+| Source | What we use | License |
+| --- | --- | --- |
+| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (via Overpass API) | Street network, street names, buildings, parks, streams (`quebradas`), neighborhoods and urban trees in Medellín (`dist/ciudad/urbana/73_-5.bin` … `83_5.bin`, `dist/ciudad/urbana/atlasMedellin.bin`) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| [Terrain Tiles on AWS / Mapzen](https://registry.opendata.aws/terrain-tiles/) (SRTM, NASA and USGS) | Digital elevation model of the Aburrá Valley (`dist/ciudad/urbana/mdt/23_-3.bin` … `29_3.bin` and `dist/ciudad/urbana/horizonteMedellin.bin`, from ~1,480 m along the Medellín River up to the eastern slopes) | [Attributions](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
+
+## Base engine map and data (from Bogotown)
 
 | Source | What we use | License |
 | --- | --- | --- |
